@@ -12,44 +12,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Create web files
-        run: |
-          mkdir -p webapp
-          cd webapp
-          
-          # index.html
-          cat > index.html << 'HTML'
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Travel App</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Travel App</h1>
-  <p>Loading...</p>
-  <script src="app.js"></script>
-</body>
-</html>
-HTML
-
-          # style.css
-          cat > style.css << 'CSS'
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: system-ui; background: #f0f0f0; padding: 20px; }
-h1 { color: #333; }
-CSS
-
-          # app.js
-          cat > app.js << 'JS'
-console.log('Travel App loaded');
-document.querySelector('h1').innerHTML = '🌍 Travel App';
-JS
-
-          cd ..
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -62,9 +24,10 @@ JS
       - name: Create Android project
         run: |
           mkdir -p app/src/main/assets
-          cp -r webapp/* app/src/main/assets/
+          cp -r * app/src/main/assets/ 2>/dev/null || true
+          rm -rf app/src/main/assets/.github
           
-          cat > app/src/main/AndroidManifest.xml << 'EOF'
+          cat > app/src/main/AndroidManifest.xml << 'MXML'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.travel.app">
               <uses-permission android:name="android.permission.INTERNET" />
@@ -77,9 +40,9 @@ JS
                   </activity>
               </application>
           </manifest>
-          EOF
+          MXML
           
-          cat > app/src/main/java/com/travel/app/MainActivity.java << 'EOF'
+          cat > app/src/main/java/com/travel/app/MainActivity.java << 'JAVA'
           package com.travel.app;
           import android.os.Bundle;
           import android.webkit.WebView;
@@ -97,22 +60,22 @@ JS
                   setContentView(webView);
               }
           }
-          EOF
+          JAVA
           
           mkdir -p app/src/main/res/values
-          cat > app/src/main/res/values/styles.xml << 'EOF'
+          cat > app/src/main/res/values/styles.xml << 'STYLE'
           <resources><style name="Theme.AppCompat.Light.NoActionBar" parent="Theme.AppCompat.Light"><item name="windowActionBar">false</item><item name="windowNoTitle">true</item></style></resources>
-          EOF
+          STYLE
           
-          cat > build.gradle << 'EOF'
+          cat > build.gradle << 'GRADLE'
           buildscript {
               repositories { google(); mavenCentral() }
               dependencies { classpath 'com.android.tools.build:gradle:7.4.2' }
           }
           allprojects { repositories { google(); mavenCentral() } }
-          EOF
+          GRADLE
           
-          cat > app/build.gradle << 'EOF'
+          cat > app/build.gradle << 'APPGRADLE'
           android {
               compileSdk 34
               namespace 'com.travel.app'
@@ -126,14 +89,14 @@ JS
               buildTypes { release { minifyEnabled false } }
           }
           dependencies { implementation 'androidx.appcompat:appcompat:1.6.1' }
-          EOF
+          APPGRADLE
           
-          cat > settings.gradle << 'EOF'
+          cat > settings.gradle << 'SETTINGS'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
           rootProject.name = "TravelApp"
           include ':app'
-          EOF
+          SETTINGS
 
       - name: Build APK
         run: |

@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK with Apktool
 
 on:
   push:
@@ -18,128 +18,87 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Create Android project structure
+      - name: Install Apktool
         run: |
-          # Web dosyalarını assets'e kopyala
-          mkdir -p app/src/main/assets
-          cp -r * app/src/main/assets/ 2>/dev/null || true
-          rm -rf app/src/main/assets/.github
+          wget -q https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool -O apktool
+          wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
+          chmod +x apktool
+          sudo mv apktool apktool.jar /usr/local/bin/
 
-          # Java ve res klasörleri
-          mkdir -p app/src/main/java/com/travel/app
-          mkdir -p app/src/main/res/values
+      - name: Download WebView APK template
+        run: |
+          wget -q https://github.com/termux/termux-app/releases/download/v0.118.0/termux-app_v0.118.0+github-debug_arm64-v8a.apk -O template.apk
 
-          # AndroidManifest.xml
-          cat > app/src/main/AndroidManifest.xml << 'MAN'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-                    package="com.travel.app">
-              <uses-permission android:name="android.permission.INTERNET" />
-              <application android:label="Travel App" android:usesCleartextTraffic="true">
-                  <activity android:name=".MainActivity" android:exported="true">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          MAN
+      - name: Decode APK
+        run: apktool d template.apk -o unpacked
 
-          # MainActivity.java
-          cat > app/src/main/java/com/travel/app/MainActivity.java << 'JAVA'
-          package com.travel.app;
-          import android.os.Bundle;
-          import android.webkit.WebView;
-          import android.webkit.WebViewClient;
-          import androidx.appcompat.app.AppCompatActivity;
-          public class MainActivity extends AppCompatActivity {
-              @Override
-              protected void onCreate(Bundle savedInstanceState) {
-                  super.onCreate(savedInstanceState);
-                  WebView webView = new WebView(this);
-                  webView.getSettings().setJavaScriptEnabled(true);
-                  webView.getSettings().setDomStorageEnabled(true);
-                  webView.setWebViewClient(new WebViewClient());
-                  webView.loadUrl("file:///android_asset/index.html");
-                  setContentView(webView);
-              }
-          }
-          JAVA
+      - name: Replace assets with web files
+        run: |
+          rm -rf unpacked/assets/*
+          cp -r * unpacked/assets/ 2>/dev/null || true
+          rm -rf unpacked/assets/.github
 
-          # styles.xml
-          cat > app/src/main/res/values/styles.xml << 'STY'
-          <resources>
-              <style name="Theme.AppCompat.Light.NoActionBar" parent="Theme.AppCompat.Light">
-                  <item name="windowActionBar">false</item>
-                  <item name="windowNoTitle">true</item>
-              </style>
-          </resources>
-          STY
+      - name: Modify AndroidManifest (app name, package, internet permission)
+        run: |
+          sed -i 's/package="com.termux"/package="com.travel.app"/' unpacked/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="Travel App"/' unpacked/AndroidManifest.xml
+          # Ensure internet permission
+          if ! grep -q "INTERNET" unpacked/AndroidManifest.xml; then
+            sed -i '/<manifest/a \    <uses-permission android:name="android.permission.INTERNET" />' unpacked/AndroidManifest.xml
+          fi
 
-          # build.gradle (proje kök)
-          cat > build.gradle << 'ROOT'
-          buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:7.4.2'
-              }
-          }
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          task clean(type: Delete) {
-              delete rootProject.buildDir
-          }
-          ROOT
+      - name: Replace MainActivity with WebView version (simple smali)
+        run: |
+          # Remove original Termux activity
+          rm -rf unpacked/smali/com/termux/app/TermuxActivity.smali
+          mkdir -p unpacked/smali/com/travel/app
+          cat > unpacked/smali/com/travel/app/MainActivity.smali << 'SMALI'
+          .class public Lcom/travel/app/MainActivity;
+          .super Landroid/app/Activity;
+          .source "MainActivity.java"
 
-          # app/build.gradle
-          cat > app/build.gradle << 'APP'
-          apply plugin: 'com.android.application'
-          android {
-              compileSdk 34
-              namespace 'com.travel.app'
-              defaultConfig {
-                  applicationId "com.travel.app"
-                  minSdk 21
-                  targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
-              }
-              buildTypes {
-                  release {
-                      minifyEnabled false
-                  }
-              }
-          }
-          dependencies {
-              implementation 'androidx.appcompat:appcompat:1.6.1'
-          }
-          APP
+          .method public constructor <init>()V
+              .registers 1
+              invoke-direct {p0}, Landroid/app/Activity;-><init>()V
+              return-void
+          .end method
 
-          # settings.gradle (basit)
-          cat > settings.gradle << 'SET'
-          rootProject.name = "TravelApp"
-          include ':app'
-          SET
+          .method public onCreate(Landroid/os/Bundle;)V
+              .registers 4
+              invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
+              new-instance v0, Landroid/webkit/WebView;
+              invoke-direct {v0, p0}, Landroid/webkit/WebView;-><init>(Landroid/content/Context;)V
+              invoke-virtual {v0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+              move-result-object v1
+              const/4 v2, 0x1
+              invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
+              invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
+              new-instance v1, Landroid/webkit/WebViewClient;
+              invoke-direct {v1}, Landroid/webkit/WebViewClient;-><init>()V
+              invoke-virtual {v0, v1}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+              const-string v1, "file:///android_asset/index.html"
+              invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
+              invoke-virtual {p0, v0}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
+              return-void
+          .end method
+          SMALI
+          # Update AndroidManifest to use new activity
+          sed -i 's|android:name="com.termux.app.TermuxActivity"|android:name=".MainActivity"|' unpacked/AndroidManifest.xml
+          # Remove other activities/aliases if any (optional, but clean)
+          sed -i '/android:name="com.termux.HomeActivity"/,/<\/activity-alias>/d' unpacked/AndroidManifest.xml
+          sed -i '/android:name="com.termux.app.TermuxOpenReceiver"/d' unpacked/AndroidManifest.xml
 
-      - name: Build APK with Gradle
-        uses: gradle/gradle-build-action@v2
-        with:
-          gradle-version: 7.5
-          arguments: assembleDebug --no-daemon
+      - name: Rebuild APK
+        run: apktool b unpacked -o travel-app-unsigned.apk
+
+      - name: Generate keystore and sign APK
+        run: |
+          keytool -genkey -v -keystore my-key.keystore -alias travelapp -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=Travel App, OU=Travel, O=Travel, L=City, S=State, C=US"
+          apksigner sign --ks my-key.keystore --ks-pass pass:123456 --ks-key-alias travelapp travel-app-unsigned.apk
+          mv travel-app-unsigned.apk travel-app.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: travel-app
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: travel-app.apk

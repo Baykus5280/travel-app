@@ -23,14 +23,17 @@ jobs:
 
       - name: Create Android project
         run: |
+          # 1. Web dosyalarını assets'e kopyala
           mkdir -p app/src/main/assets
           cp -r * app/src/main/assets/ 2>/dev/null || true
           rm -rf app/src/main/assets/.github
 
+          # 2. Java ve kaynak klasörlerini oluştur
           mkdir -p app/src/main/java/com/travel/app
           mkdir -p app/src/main/res/values
 
-          cat > app/src/main/AndroidManifest.xml << 'MXML'
+          # 3. AndroidManifest.xml
+          cat > app/src/main/AndroidManifest.xml << 'MANIFEST'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.travel.app">
               <uses-permission android:name="android.permission.INTERNET" />
@@ -43,8 +46,9 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          MXML
+          MANIFEST
 
+          # 4. MainActivity.java
           cat > app/src/main/java/com/travel/app/MainActivity.java << 'JAVA'
           package com.travel.app;
           import android.os.Bundle;
@@ -65,19 +69,34 @@ jobs:
           }
           JAVA
 
+          # 5. styles.xml
           cat > app/src/main/res/values/styles.xml << 'STYLE'
           <resources><style name="Theme.AppCompat.Light.NoActionBar" parent="Theme.AppCompat.Light"><item name="windowActionBar">false</item><item name="windowNoTitle">true</item></style></resources>
           STYLE
 
+          # 6. Kök build.gradle
           cat > build.gradle << 'GRADLE'
           buildscript {
-              repositories { google(); mavenCentral() }
-              dependencies { classpath 'com.android.tools.build:gradle:7.4.2' }
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:7.4.2'
+              }
           }
-          allprojects { repositories { google(); mavenCentral() } }
-          task clean(type: Delete) { delete rootProject.buildDir }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          task clean(type: Delete) {
+              delete rootProject.buildDir
+          }
           GRADLE
 
+          # 7. app/build.gradle
           cat > app/build.gradle << 'APPGRADLE'
           apply plugin: 'com.android.application'
           android {
@@ -90,38 +109,28 @@ jobs:
                   versionCode 1
                   versionName "1.0"
               }
-              buildTypes { release { minifyEnabled false } }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+              }
           }
-          dependencies { implementation 'androidx.appcompat:appcompat:1.6.1' }
+          dependencies {
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+          }
           APPGRADLE
 
+          # 8. settings.gradle (basit, pluginManagement'siz)
           cat > settings.gradle << 'SETTINGS'
-          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
-          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
           rootProject.name = "TravelApp"
           include ':app'
           SETTINGS
 
-      - name: Setup Gradle Wrapper
-        run: |
-          mkdir -p gradle/wrapper
-          # Download gradle-wrapper.jar
-          wget -q https://raw.githubusercontent.com/gradle/gradle/v7.5.0/gradle/wrapper/gradle-wrapper.jar -O gradle/wrapper/gradle-wrapper.jar
-          # Download gradlew script
-          wget -q https://raw.githubusercontent.com/gradle/gradle/v7.5.0/gradle/wrapper/gradlew -O gradlew
-          chmod +x gradlew
-          # Download gradle-wrapper.properties (ensure it exists)
-          cat > gradle/wrapper/gradle-wrapper.properties << 'WRAPPER'
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-7.5-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          WRAPPER
-
-      - name: Build APK
-        run: |
-          ./gradlew assembleDebug --no-daemon
+      - name: Build APK with Gradle
+        uses: gradle/gradle-build-action@v2
+        with:
+          gradle-version: 7.5
+          arguments: assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

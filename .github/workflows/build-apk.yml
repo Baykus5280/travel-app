@@ -27,7 +27,6 @@ jobs:
           cp -r * app/src/main/assets/ 2>/dev/null || true
           rm -rf app/src/main/assets/.github
           
-          # Önce gerekli dizinleri oluştur
           mkdir -p app/src/main/java/com/travel/app
           mkdir -p app/src/main/res/values
           
@@ -101,10 +100,17 @@ jobs:
           include ':app'
           SETTINGS
 
+      - name: Setup Gradle
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-7.5-bin.zip
+          unzip -q gradle-7.5-bin.zip
+          mv gradle-7.5 gradle
+          echo "GRADLE_HOME=$(pwd)/gradle" >> $GITHUB_ENV
+          echo "PATH=$PATH:$(pwd)/gradle/bin" >> $GITHUB_ENV
+
       - name: Build APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

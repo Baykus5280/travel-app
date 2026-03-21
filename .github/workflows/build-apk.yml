@@ -21,21 +21,22 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Create Android project
+      - name: Create Android project structure
         run: |
-          # 1. Web dosyalarını assets'e kopyala
+          # Web dosyalarını assets'e kopyala
           mkdir -p app/src/main/assets
           cp -r * app/src/main/assets/ 2>/dev/null || true
           rm -rf app/src/main/assets/.github
 
-          # 2. Java ve kaynak klasörlerini oluştur
+          # Java ve res klasörleri
           mkdir -p app/src/main/java/com/travel/app
           mkdir -p app/src/main/res/values
 
-          # 3. AndroidManifest.xml
-          cat > app/src/main/AndroidManifest.xml << 'MANIFEST'
+          # AndroidManifest.xml
+          cat > app/src/main/AndroidManifest.xml << 'MAN'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.travel.app">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+                    package="com.travel.app">
               <uses-permission android:name="android.permission.INTERNET" />
               <application android:label="Travel App" android:usesCleartextTraffic="true">
                   <activity android:name=".MainActivity" android:exported="true">
@@ -46,9 +47,9 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          MANIFEST
+          MAN
 
-          # 4. MainActivity.java
+          # MainActivity.java
           cat > app/src/main/java/com/travel/app/MainActivity.java << 'JAVA'
           package com.travel.app;
           import android.os.Bundle;
@@ -69,13 +70,18 @@ jobs:
           }
           JAVA
 
-          # 5. styles.xml
-          cat > app/src/main/res/values/styles.xml << 'STYLE'
-          <resources><style name="Theme.AppCompat.Light.NoActionBar" parent="Theme.AppCompat.Light"><item name="windowActionBar">false</item><item name="windowNoTitle">true</item></style></resources>
-          STYLE
+          # styles.xml
+          cat > app/src/main/res/values/styles.xml << 'STY'
+          <resources>
+              <style name="Theme.AppCompat.Light.NoActionBar" parent="Theme.AppCompat.Light">
+                  <item name="windowActionBar">false</item>
+                  <item name="windowNoTitle">true</item>
+              </style>
+          </resources>
+          STY
 
-          # 6. Kök build.gradle
-          cat > build.gradle << 'GRADLE'
+          # build.gradle (proje kök)
+          cat > build.gradle << 'ROOT'
           buildscript {
               repositories {
                   google()
@@ -94,10 +100,10 @@ jobs:
           task clean(type: Delete) {
               delete rootProject.buildDir
           }
-          GRADLE
+          ROOT
 
-          # 7. app/build.gradle
-          cat > app/build.gradle << 'APPGRADLE'
+          # app/build.gradle
+          cat > app/build.gradle << 'APP'
           apply plugin: 'com.android.application'
           android {
               compileSdk 34
@@ -118,13 +124,13 @@ jobs:
           dependencies {
               implementation 'androidx.appcompat:appcompat:1.6.1'
           }
-          APPGRADLE
+          APP
 
-          # 8. settings.gradle (basit, pluginManagement'siz)
-          cat > settings.gradle << 'SETTINGS'
+          # settings.gradle (basit)
+          cat > settings.gradle << 'SET'
           rootProject.name = "TravelApp"
           include ':app'
-          SETTINGS
+          SET
 
       - name: Build APK with Gradle
         uses: gradle/gradle-build-action@v2

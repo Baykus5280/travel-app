@@ -1,0 +1,23 @@
+{
+  "id": "rome",
+  "name": "Rome",
+  "country": "Italy",
+  "short_description": "Ancient ruins, modern life.",
+  "summary": "Rome offers ancient ruins like the Colosseum, great food and vibrant street life—history everywhere.",
+  "photos": [
+    "https://picsum.photos/seed/rom1/1200/800",
+    "https://picsum.photos/seed/rom2/1200/800",
+    "https://picsum.photos/seed/rom3/1200/800"
+  ],
+  "best_time": "April - June",
+  "top_attractions": [
+    { "title": "Colosseum", "short": "Ancient amphitheatre." },
+    { "title": "Vatican", "short": "St. Peter's Basilica and museums." }
+  ],
+  "coordinates": [41.9028, 12.4964],
+  "time_zone": "GMT+1",
+  "population": "2.8M",
+  "tags": ["historic", "food", "city"],
+  "approx_cost": "€50/day",
+  "website": "https://en.wikipedia.org/wiki/Rome"
+}

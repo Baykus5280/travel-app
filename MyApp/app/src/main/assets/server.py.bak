@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+# server.py - robust auth server with legacy user migration support
+
+import json, os, time, hmac, hashlib, base64, secrets, traceback
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlparse
+
+PORT = 5000
+USERS_FILE = "users.json"
+EVENT_LOG = "events.log"
+SECRET_KEY = b"change_this_secret_key_change_this"
+
+def ensure_files():
+    if not os.path.exists(USERS_FILE):
+        with open(USERS_FILE, "w", encoding="utf-8") as f:
+            json.dump({}, f)
+    if not os.path.exists(EVENT_LOG):
+        open(EVENT_LOG, "a").close()
+
+def load_users():
+    ensure_files()
+    try:
+        with open(USERS_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception as e:
+        print("WARN: failed to parse users.json - recreating empty store:", e)
+        data = {}
+        with open(USERS_FILE, "w", encoding="utf-8") as f:
+            json.dump({}, f)
+    # If any user value is a raw string (legacy), wrap as legacy record
+    migrated = False
+    for k,v in list(data.items()):
+        if isinstance(v, str):
+            # legacy sha256 hex string found
+            data[k] = {"legacy": "sha256", "hash": v}
+            migrated = True
+        # else if it's a dict but maybe old structure, accept as-is
+    if migrated:
+        try:
+            with open(USERS_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            print("INFO: Migrated legacy user records to wrapped form.")
+        except Exception as e:
+            print("WARN: Failed to save migrated users:", e)
+    return data
+
+def save_users(users):
+    try:
+        with open(USERS_FILE, "w", encoding="utf-8") as f:
+            json.dump(users, f, indent=2, ensure_ascii=False)
+    except Exception as e:
+        print("ERROR: save_users failed:", e)
+
+# Modern strong hash (PBKDF2)
+def pbkdf2_hash(password, salt=None):
+    if not salt:
+        salt = secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 150000)
+    return salt, base64.b64encode(dk).decode()
+
+# legacy sha256 hex
+def sha256_hex(password):
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def verify_user_record(user_record, password):
+    """
+    user_record can be:
+      - { "salt": ..., "hash": ... }  -> pbkdf2
+      - { "legacy": "sha256", "hash": "<hex>" } -> legacy
+      - other dicts -> try pbkdf2 if keys present
+    """
+    try:
+        if isinstance(user_record, dict):
+            if "salt" in user_record and "hash" in user_record:
+                # pbkdf2
+                _, h = pbkdf2_hash(password, user_record["salt"])
+                return hmac.compare_digest(h, user_record["hash"])
+            if user_record.get("legacy") == "sha256" and "hash" in user_record:
+                # legacy sha256 stored as hex
+                return hmac.compare_digest(sha256_hex(password), user_record["hash"])
+            # fallback: if dict directly has 'hash' assume hex sha256
+            if "hash" in user_record and not "salt" in user_record:
+                return hmac.compare_digest(sha256_hex(password), user_record["hash"])
+        elif isinstance(user_record, str):
+            # older raw string (should have been migrated, but be safe)
+            return hmac.compare_digest(sha256_hex(password), user_record)
+    except Exception as e:
+        print("verify_user_record error:", e)
+    return False
+
+def upgrade_legacy_to_pbkdf2(username, users, password):
+    """
+    If user record is legacy (sha256), upgrade storage to salt+pbkdf2 using known password.
+    This is best-effort: only possible because we have the plain password from login attempt.
+    """
+    try:
+        rec = users.get(username)
+        if not rec:
+            return False
+        # if already pbkdf2, nothing to do
+        if isinstance(rec, dict) and "salt" in rec and "hash" in rec:
+            return True
+        # otherwise create new pbkdf2 hash from provided password and store salt/hash
+        salt, h = pbkdf2_hash(password)
+        users[username] = {"salt": salt, "hash": h, "migrated_from": rec if not isinstance(rec, dict) else rec.get("legacy")}
+        save_users(users)
+        print(f"INFO: Upgraded user '{username}' to PBKDF2 format.")
+        return True
+    except Exception as e:
+        print("upgrade error:", e)
+        return False
+
+def create_token(username, expire_seconds=86400):
+    expiry = int(time.time()) + expire_seconds
+    payload = f"{username}:{expiry}".encode()
+    sig = hmac.new(SECRET_KEY, payload, hashlib.sha256).hexdigest().encode()
+    token = base64.urlsafe_b64encode(payload + b"." + sig).decode()
+    return token
+
+def verify_token(token):
+    try:
+        raw = base64.urlsafe_b64decode(token.encode())
+        payload, sig = raw.rsplit(b".", 1)
+        expected = hmac.new(SECRET_KEY, payload, hashlib.sha256).hexdigest().encode()
+        if not hmac.compare_digest(expected, sig):
+            return False, None
+        username, expiry = payload.decode().split(":")
+        if int(expiry) < int(time.time()):
+            return False, None
+        return True, username
+    except Exception:
+        return False, None
+
+def append_events_log(events):
+    try:
+        ensure_files()
+        with open(EVENT_LOG, "a", encoding="utf-8") as f:
+            for ev in events:
+                record = {"server_ts": int(time.time()), "event": ev}
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        return True
+    except Exception as e:
+        print("Failed to write events:", e)
+        return False
+
+class Handler(SimpleHTTPRequestHandler):
+    def _send_json(self, obj, code=200):
+        body = json.dumps(obj).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        try:
+            parsed = urlparse(self.path)
+            path = parsed.path
+            length = int(self.headers.get("Content-Length", 0) or 0)
+            body = self.rfile.read(length) if length > 0 else b""
+            try:
+                data = json.loads(body) if body else {}
+            except:
+                self._send_json({"ok": False, "message": "Invalid JSON"}, 400)
+                return
+
+            # Register
+            if path == "/api/register":
+                username = (data.get("username") or "").strip()
+                password = data.get("password") or ""
+                email = data.get("email") or ""
+                if not username or not password:
+                    self._send_json({"ok": False, "message": "Username and password required"})
+                    return
+                users = load_users()
+                if username in users:
+                    self._send_json({"ok": False, "message": "Username already exists"})
+                    return
+                salt, h = pbkdf2_hash(password)
+                users[username] = {"salt": salt, "hash": h, "email": email}
+                save_users(users)
+                self._send_json({"ok": True})
+                return
+
+            # Login
+            if path == "/api/login":
+                username = (data.get("username") or "").strip()
+                password = data.get("password") or ""
+                users = load_users()
+                if username not in users:
+                    self._send_json({"ok": False, "message": "User not found"})
+                    return
+                u = users.get(username)
+                # verify with support for legacy formats
+                ok = verify_user_record(u, password)
+                if not ok:
+                    self._send_json({"ok": False, "message": "Incorrect password"})
+                    return
+                # if legacy, upgrade to pbkdf2 for future logins
+                try:
+                    upgrade_legacy_to_pbkdf2(username, users, password)
+                except Exception as e:
+                    print("upgrade attempt failed:", e)
+                token = create_token(username)
+                self._send_json({"ok": True, "token": token, "user": {"username": username, "email": (u.get('email') if isinstance(u, dict) else None) or ""}})
+                return
+
+            # Verify
+            if path == "/api/verify":
+                token = data.get("token") or ""
+                valid, username = verify_token(token)
+                if not valid:
+                    self._send_json({"ok": False})
+                    return
+                users = load_users()
+                u = users.get(username, {})
+                self._send_json({"ok": True, "user": {"username": username, "email": u.get("email","")}})
+                return
+
+            # Logout
+            if path == "/api/logout":
+                self._send_json({"ok": True})
+                return
+
+            # Analytics / log
+            if path == "/log":
+                events = data.get("events")
+                if not isinstance(events, list):
+                    self._send_json({"ok": False, "message": "No events"}, 400)
+                    return
+                ok = append_events_log(events)
+                if ok:
+                    self._send_json({"ok": True})
+                else:
+                    self._send_json({"ok": False, "message": "Log write failed"}, 500)
+                return
+
+            # fallback
+            self._send_json({"ok": False, "message": "Not found"}, 404)
+        except Exception as e:
+            print("Unhandled exception in do_POST:", e)
+            traceback.print_exc()
+            try:
+                self._send_json({"ok": False, "message": "Internal server error"}, 500)
+            except:
+                pass
+
+    # GET: inherited - serves static files from cwd
+
+if __name__ == "__main__":
+    ensure_files()
+    print(f"Server running on http://127.0.0.1:{PORT}")
+    httpd = HTTPServer(("0.0.0.0", PORT), Handler)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        httpd.server_close()
+        print("Server stopped")

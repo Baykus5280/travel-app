@@ -1,0 +1,41 @@
+{
+  "Cape Town": {
+    "description": "Cape Town is a port city on South Africa's southwest coast, dominated by the iconic Table Mountain, which you can ascend by cable car for breathtaking views. The V&A Waterfront offers shopping and dining, while Robben Island, where Nelson Mandela was imprisoned, is a historic site. The colorful Bo-Kaap neighborhood, beautiful beaches like Clifton and Camps Bay, and the Cape Winelands in nearby Stellenbosch are must-visits. Summer (November-March) is the best time to visit.",
+    "description_de": "Kapstadt ist eine Hafenstadt an der Südwestküste Südafrikas, die von der ikonischen Tafelberg dominiert wird, den man mit der Seilbahn für atemberaubende Aussichten besteigen kann. Das V&A Waterfront bietet Einkaufs- und Speisemöglichkeiten, während Robben Island, auf dem Nelson Mandela inhaftiert war, eine historische Stätte ist. Das farbenfrohe Bo-Kaap-Viertel, die schönen Strände wie Clifton und Camps Bay und die Cape Winelands im nahe gelegenen Stellenbosch sind ein Muss. Der Sommer (November-März) ist die beste Reisezeit.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400"
+      ]
+    }
+  },
+  "Johannesburg": {
+    "description": "Johannesburg, South Africa's largest city, is the economic heart of the country. The Apartheid Museum tells the story of the struggle for equality, and Constitution Hill is a former prison complex. The vibrant Maboneng Precinct offers art, dining, and culture. Soweto township tours provide insights into the life of Nelson Mandela and the history of the anti-apartheid movement. Spring and autumn are ideal for visiting.",
+    "description_de": "Johannesburg, die größte Stadt Südafrikas, ist das wirtschaftliche Herz des Landes. Das Apartheid-Museum erzählt die Geschichte des Kampfes um Gleichberechtigung, und Constitution Hill ist ein ehemaliger Gefängniskomplex. Das lebendige Maboneng-Viertel bietet Kunst, Gastronomie und Kultur. Touren durch das Township Soweto geben Einblicke in das Leben von Nelson Mandela und die Geschichte der Anti-Apartheid-Bewegung. Frühling und Herbst sind ideal für einen Besuch.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400"
+      ]
+    }
+  },
+  "Durban": {
+    "description": "Durban is a coastal city in eastern South Africa, known for its warm Indian Ocean waters and golden beaches. The Golden Mile promenade connects popular beaches like uShaka Beach. The city has a large Indian population, influencing its cuisine, with bunny chow (hollow bread filled with curry) being a local specialty. uShaka Marine World offers an aquarium and water park. The subtropical climate makes it a year-round destination.",
+    "description_de": "Durban ist eine Küstenstadt im Osten Südafrikas, bekannt für ihr warmes Wasser des Indischen Ozeans und ihre goldenen Strände. Die Uferpromenade Golden Mile verbindet beliebte Strände wie den uShaka Beach. Die Stadt hat eine große indische Bevölkerung, die ihre Küche beeinflusst, wobei Bunny Chow (ausgehöhltes Brot gefüllt mit Curry) eine lokale Spezialität ist. uShaka Marine World bietet ein Aquarium und einen Wasserpark. Das subtropische Klima macht es zu einem ganzjährigen Reiseziel.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400"
+      ]
+    }
+  }
+}

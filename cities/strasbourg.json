@@ -1,0 +1,26 @@
+{
+  "id": "strasbourg",
+  "name": "Strasbourg",
+  "country": "France",
+  "short_description": "Historic eastern city blending French and German culture.",
+  "summary": "Strasbourg sits on the Rhine near the German border, known for its mix of French and German influences, canals and beautiful old architecture. It's also a political center hosting European institutions.",
+  "photos": [
+    "https://picsum.photos/seed/strasbourg-hero/1200/800",
+    "https://picsum.photos/seed/strasbourg-2/1200/800",
+    "https://picsum.photos/seed/strasbourg-3/1200/800"
+  ],
+  "best_time": "Spring and summer; magical at Christmas for the market",
+  "top_attractions": [
+    { "title": "Strasbourg Cathedral", "short": "Stunning Gothic cathedral and historic landmark." },
+    { "title": "La Petite France", "short": "Charming quarter with half-timbered houses and canals." },
+    { "title": "Palais Rohan", "short": "Historic palace housing several museums." }
+  ],
+  "transport": "City tramway is convenient; old town is best explored on foot or by bike.",
+  "local_tips": [
+    "Visit the old town early to avoid crowds.",
+    "Try Alsatian specialties like Flammkuchen and Kougelhopf.",
+    "If visiting in winter, don't miss the Christmas Market."
+  ],
+  "approx_cost": "€50/day",
+  "website": "https://en.wikipedia.org/wiki/Strasbourg"
+}

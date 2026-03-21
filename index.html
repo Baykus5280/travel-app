@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Travel App</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 16px;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .right-buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(10px);
+    }
+
+    .menu-btn span {
+      width: 20px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+    }
+
+    .header-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    /* ANA İÇERİK ALANI */
+    .container {
+      padding: 0 16px;
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ÜLKE GRID */
+    .countries-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .country-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 1 / 1.2;
+      transition: transform 0.2s;
+    }
+
+    .country-card:active {
+      transform: scale(0.98);
+    }
+
+    .country-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .country-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 16px;
+      color: white;
+      z-index: 2;
+    }
+
+    .country-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .country-cities {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* ORTAK EKRAN STİLLERİ */
+    .full-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: #f8f9fa;
+      z-index: 100;
+      overflow-y: auto;
+      padding: 20px 16px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      background: #f8f9fa;
+      padding: 10px 0;
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .screen-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #212529;
+    }
+
+    /* ŞEHİR GRID */
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .city-btn {
+      background: white;
+      border: none;
+      padding: 16px 8px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .city-btn:active {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    /* DETAY EKRANI - B+C FOTOĞRAF DÜZENİ */
+    .city-detail-content {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .city-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Büyük fotoğraf */
+    .main-image {
+      width: 100%;
+      height: 250px;
+      border-radius: 24px;
+      object-fit: cover;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Küçük fotoğraflar slider */
+    .thumbnails-slider {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      margin-bottom: 20px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .thumbnails-slider::-webkit-scrollbar {
+      display: none;
+    }
+
+    .thumb-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .thumb-img.active {
+      border-color: #667eea;
+      transform: scale(0.95);
+    }
+
+    .thumb-img:active {
+      transform: scale(0.95);
+    }
+
+    /* Slider noktaları */
+    .slider-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 4px;
+      background: #ddd;
+      transition: all 0.2s;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: #667eea;
+    }
+
+    /* Açıklama metni */
+    .city-description {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #495057;
+      background: white;
+      padding: 20px;
+      border-radius: 24px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+
+    /* SIDEBAR (MENÜ) */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 280px;
+      height: 100vh;
+      background: white;
+      z-index: 2000;
+      transition: right 0.3s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      padding: 20px;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      margin-top: 60px;
+    }
+
+    .sidebar-menu li {
+      padding: 15px;
+      font-size: 18px;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sidebar-menu li:hover {
+      background: #f0f0f0;
+    }
+
+    /* OVERLAY */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #212529;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo" id="logoBtn">🌍 Travel</div>
+      <div class="right-buttons">
+        <button class="lang-btn" id="langBtn">DE</button>
+        <button class="menu-btn" id="menuBtn">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="header-title">Discover</div>
+    <div class="header-subtitle">Beautiful places around the world</div>
+  </header>
+
+  <main class="container">
+    <div class="countries-grid" id="countriesGrid"></div>
+  </main>
+
+  <!-- ŞEHİRLER EKRANI -->
+  <div id="citiesScreen" class="full-screen hidden">
+    <div class="screen-header">
+      <button class="back-btn" id="backFromCities">←</button>
+      <h2 class="screen-title" id="citiesScreenTitle">Cities</h2>
+    </div>
+    <div class="cities-grid" id="citiesGrid"></div>
+  </div>
+
+  <!-- ŞEHİR DETAY EKRANI -->
+  <div id="cityDetailScreen" class="full-screen hidden">
+    <div class="screen-header">
+      <button class="back-btn" id="backFromDetail">←</button>
+      <h2 class="screen-title" id="detailScreenTitle">City</h2>
+    </div>
+    <div class="city-detail-content" id="cityDetailContent">
+      <h1 class="city-title" id="cityTitle"></h1>
+      <img class="main-image" id="mainImage" src="" alt="">
+      <div class="thumbnails-slider" id="thumbnailsSlider"></div>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="city-description" id="cityDescription"></div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR (MENÜ) -->
+  <div class="sidebar" id="sidebar">
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+    <ul class="sidebar-menu">
+      <li onclick="window.showToast('Home')">🏠 Home</li>
+      <li onclick="window.showToast('Countries')">🌍 Countries</li>
+      <li onclick="window.showToast('Favorites')">⭐ Favorites</li>
+      <li onclick="window.showToast('Settings')">⚙️ Settings</li>
+      <li onclick="window.showToast('Contact')">📞 Contact</li>
+    </ul>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // UNSplash API Anahtarı (senin verdiğin)
+    const UNSPLASH_ACCESS_KEY = 'gJ11NBxkhnQdumCwa1JJ7oGAWVNMApmelnEBR3IXtuQ';
+
+    // TÜM ÜLKELER (12 ÜLKE)
+    const countries = [
+      { 
+        id: "france", 
+        name: "France", 
+        name_de: "Frankreich",
+        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400",
+        cities: ["Paris", "Strasbourg", "Bordeaux"] 
+      },
+      { 
+        id: "italy", 
+        name: "Italy", 
+        name_de: "Italien",
+        image: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400",
+        cities: ["Rome", "Venice", "Lecce"] 
+      },
+      { 
+        id: "spain", 
+        name: "Spain", 
+        name_de: "Spanien",
+        image: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=400",
+        cities: ["Seville", "Barcelona", "Valencia"] 
+      },
+      { 
+        id: "japan", 
+        name: "Japan", 
+        name_de: "Japan",
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400",
+        cities: ["Tokyo", "Kyoto", "Osaka"] 
+      },
+      { 
+        id: "thailand", 
+        name: "Thailand", 
+        name_de: "Thailand",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400",
+        cities: ["Bangkok", "Chiang Mai", "Phuket"] 
+      },
+      { 
+        id: "turkey", 
+        name: "Turkey", 
+        name_de: "Türkei",
+        image: "https://images.unsplash.com/photo-1527838832700-5059252407fa?w=400",
+        cities: ["Istanbul", "Antalya", "Gaziantep"] 
+      },
+      { 
+        id: "usa", 
+        name: "USA", 
+        name_de: "USA",
+        image: "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400",
+        cities: ["Honolulu", "Los Angeles", "New York City"] 
+      },
+      { 
+        id: "egypt", 
+        name: "Egypt", 
+        name_de: "Ägypten",
+        image: "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400",
+        cities: ["Cairo", "Luxor", "Alexandria"] 
+      },
+      { 
+        id: "south-africa", 
+        name: "South Africa", 
+        name_de: "Südafrika",
+        image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400",
+        cities: ["Cape Town", "Johannesburg", "Durban"] 
+      },
+      { 
+        id: "costa-rica", 
+        name: "Costa Rica", 
+        name_de: "Costa Rica",
+        image: "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        cities: ["San Jose", "La Fortuna", "Tamarindo"] 
+      },
+      { 
+        id: "vietnam", 
+        name: "Vietnam", 
+        name_de: "Vietnam",
+        image: "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400",
+        cities: ["Hanoi", "Ho Chi Minh City", "Hoi An"] 
+      },
+      { 
+        id: "norway", 
+        name: "Norway", 
+        name_de: "Norwegen",
+        image: "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400",
+        cities: ["Oslo", "Bergen", "Tromso"] 
+      }
+    ];
+
+    window.TRAVEL_DATA = {};
+
+    // DOM ELEMENTLERİ
+    const countriesGrid = document.getElementById('countriesGrid');
+    const citiesScreen = document.getElementById('citiesScreen');
+    const citiesGrid = document.getElementById('citiesGrid');
+    const citiesScreenTitle = document.getElementById('citiesScreenTitle');
+    const cityDetailScreen = document.getElementById('cityDetailScreen');
+    const detailScreenTitle = document.getElementById('detailScreenTitle');
+    const cityTitle = document.getElementById('cityTitle');
+    const mainImage = document.getElementById('mainImage');
+    const thumbnailsSlider = document.getElementById('thumbnailsSlider');
+    const sliderDots = document.getElementById('sliderDots');
+    const cityDescription = document.getElementById('cityDescription');
+    const backFromCities = document.getElementById('backFromCities');
+    const backFromDetail = document.getElementById('backFromDetail');
+    const toast = document.getElementById('toast');
+    const menuBtn = document.getElementById('menuBtn');
+    const logoBtn = document.getElementById('logoBtn');
+    const langBtn = document.getElementById('langBtn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarClose = document.getElementById('sidebarClose');
+    const overlay = document.getElementById('overlay');
+
+    let currentLang = 'en';
+    let currentCountryId = null;
+
+    // Fotoğraf önbelleği (API isteklerini azaltmak için)
+    const photoCache = {};
+
+    // TOAST FONKSİYONU (global yap)
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+    window.showToast = showToast;
+
+    // DİL DEĞİŞTİR
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'de' : 'en';
+      langBtn.textContent = currentLang === 'en' ? 'DE' : 'EN';
+      
+      citiesScreen.classList.add('hidden');
+      cityDetailScreen.classList.add('hidden');
+      
+      renderCountries();
+    }
+    langBtn.addEventListener('click', toggleLang);
+
+    // SIDEBAR İŞLEMLERİ
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('show');
+    }
+    
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    }
+    
+    menuBtn.addEventListener('click', openSidebar);
+    sidebarClose.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    // ÜLKE KARTLARINI OLUŞTUR
+    function renderCountries() {
+      countriesGrid.innerHTML = '';
+      
+      countries.forEach(country => {
+        const card = document.createElement('div');
+        card.className = 'country-card';
+        card.dataset.country = country.id;
+        
+        const countryName = currentLang === 'de' && country.name_de ? country.name_de : country.name;
+        
+        card.innerHTML = `
+          <img src="${country.image}" alt="${country.name}" class="country-image" loading="lazy">
+          <div class="country-overlay">
+            <div class="country-name">${countryName}</div>
+            <div class="country-cities">${country.cities.length} cities</div>
+          </div>
+        `;
+        
+        card.addEventListener('click', () => openCitiesScreen(country.id));
+        countriesGrid.appendChild(card);
+      });
+    }
+
+    function openCitiesScreen(countryId) {
+      const countryData = window.TRAVEL_DATA[countryId];
+      if (!countryData) {
+        showToast('No city data available for this country');
+        return;
+      }
+
+      currentCountryId = countryId;
+      const country = countries.find(c => c.id === countryId);
+      const countryName = currentLang === 'de' && country.name_de ? country.name_de : country.name;
+      citiesScreenTitle.textContent = countryName;
+
+      citiesGrid.innerHTML = '';
+      Object.keys(countryData).forEach(cityName => {
+        const btn = document.createElement('button');
+        btn.className = 'city-btn';
+        btn.textContent = cityName;
+        btn.addEventListener('click', () => openDetailScreen(countryId, cityName));
+        citiesGrid.appendChild(btn);
+      });
+
+      citiesScreen.classList.remove('hidden');
+    }
+
+    // UNSplash'tan şehir fotoğraflarını çek
+    async function fetchCityPhotos(cityName) {
+      // Önbellekte varsa oradan al
+      if (photoCache[cityName]) {
+        return photoCache[cityName];
+      }
+
+      try {
+        const response = await fetch(
+          `https://api.unsplash.com/search/photos?query=${encodeURIComponent(cityName)}&per_page=5&client_id=${UNSPLASH_ACCESS_KEY}`
+        );
+        const data = await response.json();
+        
+        if (data.results && data.results.length > 0) {
+          // Her fotoğraftan regular (büyük) ve small (küçük) boyutlarını al
+          const photos = data.results.map(photo => ({
+            large: photo.urls.regular,
+            thumb: photo.urls.small
+          }));
+          
+          // Önbelleğe kaydet
+          photoCache[cityName] = photos;
+          return photos;
+        } else {
+          // Bulunamazsa varsayılan bir fotoğraf kullan
+          const defaultPhotos = [
+            { large: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800', thumb: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400' },
+            { large: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800', thumb: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400' },
+            { large: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800', thumb: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400' },
+            { large: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800', thumb: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400' },
+            { large: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=800', thumb: 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400' }
+          ];
+          photoCache[cityName] = defaultPhotos;
+          return defaultPhotos;
+        }
+      } catch (error) {
+        console.error('Unsplash hatası:', error);
+        return [];
+      }
+    }
+
+    async function openDetailScreen(countryId, cityName) {
+      const cityData = window.TRAVEL_DATA[countryId] && window.TRAVEL_DATA[countryId][cityName];
+      if (!cityData) {
+        showToast('No details available');
+        return;
+      }
+
+      detailScreenTitle.textContent = cityName;
+      cityTitle.textContent = cityName;
+      
+      // Yükleniyor göstergesi (isteğe bağlı)
+      mainImage.src = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800';
+      thumbnailsSlider.innerHTML = '<div style="padding: 20px;">Loading photos...</div>';
+      
+      // Unsplash'tan fotoğrafları çek
+      const photos = await fetchCityPhotos(cityName);
+      
+      if (photos.length > 0) {
+        // Büyük fotoğrafı ilk fotoğraf yap
+        mainImage.src = photos[0].large;
+        
+        // Küçük fotoğraflar
+        thumbnailsSlider.innerHTML = '';
+        photos.forEach((photo, index) => {
+          const img = document.createElement('img');
+          img.src = photo.thumb;
+          img.alt = cityName;
+          img.className = 'thumb-img' + (index === 0 ? ' active' : '');
+          img.addEventListener('click', () => {
+            mainImage.src = photo.large;
+            document.querySelectorAll('.thumb-img').forEach(el => el.classList.remove('active'));
+            img.classList.add('active');
+            updateDots(index);
+          });
+          thumbnailsSlider.appendChild(img);
+        });
+
+        // Slider noktaları
+        sliderDots.innerHTML = '';
+        photos.forEach((_, index) => {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (index === 0 ? ' active' : '');
+          sliderDots.appendChild(dot);
+        });
+      } else {
+        thumbnailsSlider.innerHTML = '<div style="padding: 20px;">No photos found</div>';
+      }
+
+      let description = cityData.description;
+      if (currentLang === 'de' && cityData.description_de) {
+        description = cityData.description_de;
+      }
+      cityDescription.innerHTML = description;
+
+      cityDetailScreen.classList.remove('hidden');
+    }
+
+    function updateDots(activeIndex) {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, index) => {
+        if (index === activeIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    backFromCities.addEventListener('click', () => {
+      citiesScreen.classList.add('hidden');
+    });
+
+    backFromDetail.addEventListener('click', () => {
+      cityDetailScreen.classList.add('hidden');
+    });
+
+    logoBtn.addEventListener('click', () => {
+      citiesScreen.classList.add('hidden');
+      cityDetailScreen.classList.add('hidden');
+    });
+
+    // Tüm JSON dosyalarını yükle
+    const countryIds = [
+      'france', 'italy', 'spain', 'japan', 'thailand', 'turkey',
+      'usa', 'egypt', 'south-africa', 'costa-rica', 'vietnam', 'norway'
+    ];
+
+    countryIds.forEach(id => {
+      fetch(id + '.json')
+        .then(response => response.json())
+        .then(data => {
+          window.TRAVEL_DATA[id] = data;
+          console.log('Yüklendi:', id);
+        })
+        .catch(err => console.log(id + '.json yüklenemedi'));
+    });
+
+    renderCountries();
+  </script>
+</body>
+</html>

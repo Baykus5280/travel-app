@@ -1,0 +1,26 @@
+{
+  "id": "bordeaux",
+  "name": "Bordeaux",
+  "country": "France",
+  "short_description": "Elegant southwestern city famous for wine and classical architecture.",
+  "summary": "Bordeaux, on the Garonne River, is celebrated for its architecture, UNESCO-listed historic center and world-renowned wine region. The city combines lively squares, museums and a strong gastronomic scene.",
+  "photos": [
+    "https://picsum.photos/seed/bordeaux-hero/1200/800",
+    "https://picsum.photos/seed/bordeaux-2/1200/800",
+    "https://picsum.photos/seed/bordeaux-3/1200/800"
+  ],
+  "best_time": "Spring or early autumn",
+  "top_attractions": [
+    { "title": "Place de la Bourse & Miroir d'Eau", "short": "Iconic waterfront square with the reflecting pool." },
+    { "title": "Bordeaux Cathedral", "short": "Historic Gothic cathedral at the city heart." },
+    { "title": "La Cité du Vin", "short": "Interactive wine museum celebrating Bordeaux's wine culture." }
+  ],
+  "transport": "Modern tramway; city center is walkable and bike-friendly.",
+  "local_tips": [
+    "Explore the riverfront and historic squares.",
+    "Visit nearby vineyards for tastings.",
+    "Try local pastry 'Canelé' and seafood specialties."
+  ],
+  "approx_cost": "€55/day",
+  "website": "https://en.wikipedia.org/wiki/Bordeaux"
+}

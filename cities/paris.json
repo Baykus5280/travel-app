@@ -1,0 +1,26 @@
+{
+  "id": "paris",
+  "name": "Paris",
+  "country": "France",
+  "short_description": "The 'City of Light' — history, art, romance along the Seine.",
+  "summary": "Paris is the capital of France, lying along the Seine River. It's famed for its history, museums, architecture and romantic atmosphere. Key highlights include world-class museums, monumental avenues and iconic landmarks. The city also offers outstanding cuisine — from fresh croissants and crêpes to classic dishes like coq au vin.",
+  "photos": [
+    "https://picsum.photos/seed/paris-hero/1200/800",
+    "https://picsum.photos/seed/paris-2/1200/800",
+    "https://picsum.photos/seed/paris-3/1200/800"
+  ],
+  "best_time": "April–June, Sep–Oct",
+  "top_attractions": [
+    { "title": "Eiffel Tower", "short": "Iconic lookout with panoramic city views." },
+    { "title": "Louvre Museum", "short": "World's largest art museum; home to the Mona Lisa." },
+    { "title": "Notre-Dame", "short": "Historic Gothic cathedral (area view recommended)." }
+  ],
+  "transport": "Paris Métro is the fastest way to get around; many attractions are walkable.",
+  "local_tips": [
+    "Book major attraction tickets online.",
+    "Start early to avoid queues.",
+    "Watch for pickpockets in busy areas."
+  ],
+  "approx_cost": "€60/day",
+  "website": "https://en.wikipedia.org/wiki/Paris"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel App</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .country-list ul{ list-style:none; padding:0; margin:0; }
+    .country-list li, .city-list li { cursor:pointer; margin:6px 0; color:#0b66c3; }
+    #cities{ display:none; margin-top:12px; }
+    #info{ margin-top:12px; padding:12px; border:1px solid #eee; background:#fff; max-width:900px; }
+    /* overlayCatch: make sure it doesn't block clicks accidentally */
+    .overlay-catcher{ pointer-events:none; }
+    .overlay-catcher.open{ pointer-events:auto; }
+  </style>
+</head>
+<body>
+
+  <div id="bg-gradient" class="bg-gradient"></div>
+
+  <header class="header">
+    <div class="left">
+      <div id="logoBtn" class="logo" title="Reload">Travel</div>
+    </div>
+    <div class="right">
+      <button id="hamburger" class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <button id="sidebarClose" class="sidebar-close" aria-label="Close menu">✕</button>
+    <nav>
+      <ul>
+        <li data-action="home">Home</li>
+        <li data-action="countries">Countries</li>
+        <li data-action="about">About</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="main" class="main" role="main">
+    <section id="countryList" class="country-list" aria-label="Country list">
+      <!-- STATIC country list (app.js will detect this and not overwrite) -->
+      <ul>
+        <li data-country="france">France</li>
+        <li data-country="germany">Germany</li>
+        <li data-country="italy">Italy</li>
+      </ul>
+    </section>
+
+    <div id="cities">
+      <h3>Cities</h3>
+      <ul class="city-list"></ul>
+    </div>
+
+    <div id="info"></div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="overlayClickCatcher" class="overlay-catcher hidden" aria-hidden="true"></div>
+
+  <script src="filterEngine.js"></script>
+  <script src="app.js"></script>
+
+  <!-- inline static logic for country -> cities -> info (keeps things simple) -->
+  <script>
+    (function(){
+      // inline data (you gave the France texts)
+      const data = {
+        france: {
+          Paris: `Paris is the capital of France and one of the most popular tourist destinations in the world. The city lies along the Seine River and is known for its history, art, architecture, and romantic atmosphere. Paris is often called the “City of Light” and has been an important cultural center in Europe for centuries.
+
+Some of the most famous landmarks include the Eiffel Tower, where visitors can enjoy great views of the city, and the Louvre Museum, the world’s largest art museum, which houses the famous Mona Lisa by Leonardo da Vinci. Other important attractions are the historic Notre-Dame Cathedral, the hilltop basilica Sacré-Cœur, the famous avenue Champs-Élysées, and the monument Arc de Triomphe.
+
+Paris is also famous for its food. Visitors often try fresh Croissant, Crêpe, and Baguette, as well as desserts like Macaron. Traditional meals such as Coq au Vin and Ratatouille are also popular.
+
+Traveling around the city is easy with the Paris Métro, but many places can also be explored on foot. The best times to visit are spring (April–June) and autumn (September–October) when the weather is pleasant. Useful travel tips include booking attraction tickets online, starting sightseeing early to avoid crowds, learning basic French words like “Bonjour,” and watching out for pickpockets in busy areas. Paris offers a mix of culture, history, food, and famous landmarks that make it a unique travel destination.`,
+          Strasbourg: `Strasbourg is a historic city in eastern France near the border with Germany. It lies along the Rhine River and is known for its mix of French and German culture, beautiful old architecture, and canals. Strasbourg is also an important political center because it hosts institutions of the European Parliament.
+
+One of the most famous landmarks is the Strasbourg Cathedral, a stunning Gothic cathedral that was once the tallest building in the world. Another popular area is La Petite France, a charming historic district with half-timbered houses, canals, and small bridges. Visitors also enjoy the Palais Rohan, a historic palace that now contains several museums.
+
+Strasbourg is well known for its food, which combines French and Alsatian traditions. Typical dishes include Flammkuchen (a thin pizza-like dish), Choucroute garnie (sauerkraut with meat), and sweet treats like Kougelhopf cake. Many visitors also enjoy the cozy restaurants and cafés in the old town.`,
+          Bordeaux: `Bordeaux is a historic city in southwestern France located along the Garonne River. It is famous for its elegant architecture, rich history, and world-renowned wine production. The city’s historic center is a UNESCO World Heritage Site and is known for its beautiful squares, classical buildings, and lively atmosphere.
+
+One of the most famous landmarks is Place de la Bourse, an impressive square facing the river and home to the famous Miroir d’Eau, the world’s largest reflecting pool. Another important attraction is Bordeaux Cathedral, a large Gothic cathedral with a long history. Visitors also enjoy walking along the shopping street Rue Sainte-Catherine and exploring the interactive wine museum La Cité du Vin.`
+        },
+        germany: { Berlin: "Berlin is the capital of Germany.", Munich: "Munich is a city in Bavaria." },
+        italy: { Rome: "Rome is the capital of Italy.", Venice: "Venice is a city built on canals." }
+      };
+
+      const countryEls = document.querySelectorAll('.country-list li');
+      const cityContainer = document.getElementById('cities');
+      const cityListEl = cityContainer.querySelector('.city-list');
+      const infoEl = document.getElementById('info');
+
+      function clearSections(){ cityContainer.style.display='none'; cityListEl.innerHTML=''; infoEl.innerHTML=''; }
+
+      // init: hide cities/info
+      clearSections();
+
+      countryEls.forEach(el=>{
+        el.addEventListener('click', ()=>{
+          const country = el.getAttribute('data-country');
+          if(!data[country]){ infoEl.innerHTML = '<em>No data</em>'; return; }
+          cityListEl.innerHTML = '';
+          infoEl.innerHTML = '';
+          Object.keys(data[country]).forEach(city=>{
+            const li = document.createElement('li');
+            li.textContent = city;
+            li.addEventListener('click', ()=> {
+              infoEl.innerHTML = `<h3>${city}</h3><p>${data[country][city]}</p>`;
+            });
+            cityListEl.appendChild(li);
+          });
+          cityContainer.style.display = 'block';
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

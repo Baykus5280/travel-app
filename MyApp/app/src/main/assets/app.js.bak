@@ -1,0 +1,224 @@
+// app.js — robust, single-file app loader and UI controller (static-list aware)
+window.isLoggedIn = true;
+
+(function(){
+  const COUNTRIES_PATH = '/countries.json';
+  const CITIES_FOLDER = '/cities/';
+  const listRoot = document.getElementById('countryList');
+  const toastEl = document.getElementById('toast');
+
+  let COUNTRIES_CACHE = null;
+
+  function log(...args){ console.log('[app.js]', ...args); }
+  function showToast(msg, ms=1400){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden'); toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>{
+      toastEl.classList.remove('show'); toastEl.classList.add('hidden');
+    }, ms);
+  }
+
+  async function fetchJson(path){
+    try{
+      const res = await fetch(path, { cache: 'no-store' });
+      if(!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
+      return await res.json();
+    }catch(err){
+      log('fetchJson error', path, err);
+      throw err;
+    }
+  }
+
+  async function ensureCountries(){
+    if(COUNTRIES_CACHE) return COUNTRIES_CACHE;
+    try{
+      const data = await fetchJson(COUNTRIES_PATH);
+      COUNTRIES_CACHE = Array.isArray(data) ? data : [];
+      log('countries loaded', COUNTRIES_CACHE.length);
+      return COUNTRIES_CACHE;
+    }catch(err){
+      COUNTRIES_CACHE = [];
+      log('ensureCountries failed', err);
+      throw err;
+    }
+  }
+
+  function createCard(meta, opts = { isCity:false }){
+    const el = document.createElement('div');
+    el.className = 'country-card ve-animate';
+    if(opts.isCity) el.dataset.cityId = meta.id || meta.name;
+    else el.dataset.countryId = meta.id || meta.name;
+    const thumb = meta.thumb || (meta.photos && meta.photos[0]) || '';
+    const safeName = String(meta.name || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    el.innerHTML = `<div class="media" style="background-image:url('${thumb}')"></div><div class="overlay"></div><div class="meta"><h2>${safeName}</h2></div>`;
+    return el;
+  }
+
+  async function renderCountryList(){
+    try{
+      if(!listRoot) return;
+      listRoot.innerHTML = '';
+      showToast('Loading countries...', 700);
+      const countries = await ensureCountries();
+      countries.forEach(c => listRoot.appendChild(createCard(c, { isCity:false })));
+      attachDelegation();
+      setupAnimations();
+    }catch(err){
+      log('renderCountryList error', err);
+      if(listRoot) listRoot.innerHTML = '<div class="no-results">Could not load countries.</div>';
+    }
+  }
+
+  async function renderCitiesForCountry(countryObj){
+    if(!listRoot) return;
+    if(!countryObj || !Array.isArray(countryObj.cities) || countryObj.cities.length === 0){
+      showToast('No cities defined for this country', 1000);
+      return;
+    }
+    listRoot.innerHTML = '';
+    showToast(`Loading ${countryObj.name}…`, 700);
+    const promises = countryObj.cities.map(id => fetchJson(`${CITIES_FOLDER}${id}.json`).then(
+      data => ({ ok:true, id, data }),
+      err => ({ ok:false, id, err })
+    ));
+    const results = await Promise.all(promises);
+    let anyOk = false;
+    results.forEach(r => {
+      if(r.ok && r.data){
+        anyOk = true;
+        const meta = { id: r.data.id || r.id, name: r.data.name || r.id, photos: r.data.photos || [], thumb: (r.data.photos && r.data.photos[0]) || '' };
+        listRoot.appendChild(createCard(meta, { isCity:true }));
+      } else {
+        listRoot.appendChild(createCard({ id: r.id, name: r.id }, { isCity:true }));
+      }
+    });
+    if(!anyOk) showToast('City data not available', 1400);
+    attachDelegation();
+    setupAnimations();
+  }
+
+  async function loadCityDetail(id){
+    if(!id) throw new Error('no id for city');
+    try{
+      showToast('Loading city...', 500);
+      const city = await fetchJson(`${CITIES_FOLDER}${id}.json`);
+      renderCityDetail(city);
+    }catch(err){
+      log('loadCityDetail fails', id, err);
+      showToast('Failed to load city', 1400);
+    }
+  }
+
+  function renderCityDetail(city){
+    if(!listRoot) return;
+    listRoot.innerHTML = '';
+    const art = document.createElement('article');
+    art.className = 'city-detail';
+
+    const hero = document.createElement('div'); hero.className = 'city-hero';
+    hero.style.backgroundImage = `url('${(city.photos && city.photos[0])?city.photos[0]:''}')`;
+    const safeTitle = String(city.name || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    hero.innerHTML = `<h1>${safeTitle}</h1><p class="meta-small">${city.country || ''} • ${city.best_time || ''}</p>`;
+    art.appendChild(hero);
+
+    const summary = document.createElement('section'); summary.className = 'city-summary';
+    summary.innerHTML = `<p>${city.summary || ''}</p>`; art.appendChild(summary);
+
+    (city.top_attractions || []).forEach((a,i)=>{
+      const block = document.createElement('section'); block.className='city-block';
+      const imgUrl = (city.photos && city.photos.length) ? city.photos[(i+1)%city.photos.length] : '';
+      const safeAt = (a && a.title) ? String(a.title).replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+      const safeShort = (a && a.short) ? String(a.short) : '';
+      block.innerHTML = `
+        <div class="city-block-media" style="background-image:url('${imgUrl}')"></div>
+        <div class="city-block-content"><h3>${safeAt}</h3><p>${safeShort}</p></div>
+      `; art.appendChild(block);
+    });
+
+    const gallery = document.createElement('div'); gallery.className='city-gallery';
+    (city.photos||[]).forEach((p,i)=>{
+      const img = document.createElement('img'); img.className='city-thumb';
+      img.alt = `${city.name||''} photo ${i+1}`; img.dataset.src = p;
+      img.addEventListener('click', ()=> openLightbox(city.photos, i));
+      gallery.appendChild(img);
+    });
+    art.appendChild(gallery);
+
+    const backwrap = document.createElement('div'); backwrap.style.padding='18px';
+    backwrap.innerHTML = `<button id="backToList" class="btn">← Back to list</button>`; art.appendChild(backwrap);
+    listRoot.appendChild(art);
+
+    document.querySelectorAll('.city-thumb').forEach(img=>{
+      const s = img.dataset.src; if(!s) return; const pre = new Image();
+      pre.onload = ()=> img.src = s; pre.onerror = ()=> { img.style.background='#222'; img.alt='image failed'; }; pre.src = s;
+    });
+    const backBtn = document.getElementById('backToList'); if(backBtn) backBtn.addEventListener('click', ()=> renderCountryList());
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function openLightbox(photos, startIndex){
+    if(!photos || !photos.length) return;
+    let idx = startIndex||0;
+    const overlay = document.createElement('div'); overlay.style.position='fixed'; overlay.style.inset='0'; overlay.style.background='rgba(0,0,0,0.92)';
+    overlay.style.display='flex'; overlay.style.alignItems='center'; overlay.style.justifyContent='center'; overlay.style.zIndex=9999;
+    const img = document.createElement('img'); img.style.maxWidth='92%'; img.style.maxHeight='92%'; img.style.borderRadius='12px'; img.src = photos[idx];
+    const left = document.createElement('button'); left.textContent='◀'; const right = document.createElement('button'); right.textContent='▶';
+    [left,right].forEach(b=>{ b.style.position='absolute'; b.style.top='50%'; b.style.transform='translateY(-50%)'; b.style.background='transparent'; b.style.color='#fff'; b.style.border='none'; b.style.fontSize='28px'; b.style.cursor='pointer'; b.style.padding='12px'; });
+    left.style.left='18px'; right.style.right='18px';
+    left.addEventListener('click',(e)=>{ e.stopPropagation(); idx=(idx-1+photos.length)%photos.length; img.src=photos[idx]; });
+    right.addEventListener('click',(e)=>{ e.stopPropagation(); idx=(idx+1)%photos.length; img.src=photos[idx]; });
+    overlay.appendChild(left); overlay.appendChild(img); overlay.appendChild(right);
+    overlay.addEventListener('click', ()=> overlay.remove()); document.body.appendChild(overlay);
+  }
+
+  function attachDelegation(){
+    try{ listRoot.removeEventListener('click', delegationHandler); }catch(e){}
+    listRoot.addEventListener('click', delegationHandler);
+  }
+
+  function delegationHandler(e){
+    const el = e.target.closest && e.target.closest('[data-country-id], [data-city-id], .country-card');
+    if(!el) return;
+    e.preventDefault();
+    if(el.dataset.cityId){ loadCityDetail(el.dataset.cityId); return; }
+    if(el.dataset.countryId){
+      const id = el.dataset.countryId;
+      const country = (COUNTRIES_CACHE||[]).find(c => String(c.id) === String(id));
+      if(country && Array.isArray(country.cities) && country.cities.length){ renderCitiesForCountry(country); return; }
+      loadCityDetail(id);
+    }
+  }
+
+  function setupAnimations(){
+    try{
+      const obs = new IntersectionObserver((entries)=>{ entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); else en.target.classList.remove('in'); }); }, { threshold: 0.25 });
+      document.querySelectorAll('.ve-animate').forEach(n=> obs.observe(n));
+    }catch(e){}
+  }
+
+  window.renderCountryList = renderCountryList;
+  window.loadCityDetail = loadCityDetail;
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    log('app.js loaded');
+
+    // IMPORTANT: if the page already contains a static <ul> list inside #countryList,
+    // do NOT auto-render (that would overwrite the static list and break inline handlers).
+    try{
+      const hasStaticUL = listRoot && listRoot.querySelector && listRoot.querySelector('ul') && listRoot.querySelectorAll('ul li').length > 0;
+      if(hasStaticUL){
+        log('Static country list detected — skipping auto-render to avoid overwriting.');
+        // attach delegation (harmless) and exit — assume inline script handles city clicks
+        attachDelegation();
+        setupAnimations();
+        return;
+      }
+    }catch(e){ /* ignore */ }
+
+    // otherwise run normal dynamic flow
+    renderCountryList().catch(err => { log('init error', err); showToast('Init error'); });
+  });
+
+})();

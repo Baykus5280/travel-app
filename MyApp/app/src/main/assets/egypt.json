@@ -1,0 +1,41 @@
+{
+  "Cairo": {
+    "description": "Cairo, Egypt's sprawling capital, is set on the Nile River. The city is a vibrant mix of ancient history and modern chaos, home to the famous Giza Pyramids, the Sphinx, and the Egyptian Museum with its treasures of Tutankhamun. Islamic Cairo offers historic mosques, while Coptic Cairo has ancient churches. The bustling Khan el-Khalili bazaar is perfect for souvenir shopping. Spring and autumn offer the best weather for exploring.",
+    "description_de": "Kairo, die weitläufige Hauptstadt Ägyptens, liegt am Nil. Die Stadt ist eine lebendige Mischung aus alter Geschichte und modernem Chaos und beherbergt die berühmten Pyramiden von Gizeh, die Sphinx und das Ägyptische Museum mit den Schätzen des Tutanchamun. Das islamische Kairo bietet historische Moscheen, während das koptische Kairo alte Kirchen hat. Der geschäftige Khan-el-Khalili-Basar eignet sich perfekt für Souvenireinkäufe. Frühling und Herbst bieten das beste Wetter zum Erkunden.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1548366086-7f1b7612c6c7?w=400",
+        "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=400",
+        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400",
+        "https://images.unsplash.com/photo-1548366086-7f1b7612c6c7?w=400"
+      ]
+    }
+  },
+  "Luxor": {
+    "description": "Luxor is often called the world's greatest open-air museum, located on the east bank of the Nile. The east bank features the magnificent Karnak Temple and Luxor Temple, while the west bank is home to the Valley of the Kings, Valley of the Queens, and the mortuary temple of Hatshepsut. Hot air balloon rides at sunrise offer breathtaking views. The best time to visit is from October to April when temperatures are milder.",
+    "description_de": "Luxor wird oft als das größte Freilichtmuseum der Welt bezeichnet und liegt am Ostufer des Nils. Das Ostufer beherbergt den magnificenten Karnak-Tempel und den Luxor-Tempel, während das Westufer die Heimat des Tals der Könige, des Tals der Königinnen und des Totentempels der Hatschepsut ist. Heißluftballonfahrten bei Sonnenaufgang bieten atemberaubende Ausblicke. Die beste Reisezeit ist von Oktober bis April, wenn die Temperaturen milder sind.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1548366086-7f1b7612c6c7?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400",
+        "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=400",
+        "https://images.unsplash.com/photo-1548366086-7f1b7612c6c7?w=400",
+        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400"
+      ]
+    }
+  },
+  "Alexandria": {
+    "description": "Alexandria is a port city on the Mediterranean Sea, founded by Alexander the Great. The modern Bibliotheca Alexandrina commemorates the ancient library, while the Qaitbay Citadel stands on the site of the legendary lighthouse. The catacombs of Kom El Shoqafa and the Pompey's Pillar are fascinating ancient sites. The Corniche waterfront is perfect for strolls, and fresh seafood is a local specialty. Spring and autumn are ideal for visiting.",
+    "description_de": "Alexandria ist eine Hafenstadt am Mittelmeer, die von Alexander dem Großen gegründet wurde. Die moderne Bibliotheca Alexandrina erinnert an die antike Bibliothek, während die Zitadelle von Qaitbay an der Stelle des legendären Leuchtturms steht. Die Katakomben von Kom El Shoqafa und die Pompejus-Säule sind faszinierende antike Stätten. Die Corniche-Uferpromenade ist perfekt für Spaziergänge, und frische Meeresfrüchte sind eine lokale Spezialität. Frühling und Herbst sind ideal für einen Besuch.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400",
+        "https://images.unsplash.com/photo-1548366086-7f1b7612c6c7?w=400",
+        "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=400",
+        "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=400"
+      ]
+    }
+  }
+}

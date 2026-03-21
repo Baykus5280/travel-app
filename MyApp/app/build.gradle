@@ -1,0 +1,2 @@
+android { compileSdk 34; namespace 'com.travel.app'; defaultConfig { applicationId "com.travel.app"; minSdk 21; targetSdk 34; versionCode 1; versionName "1.0" }; buildTypes { release { minifyEnabled false } } }
+dependencies { implementation 'androidx.appcompat:appcompat:1.6.1' }

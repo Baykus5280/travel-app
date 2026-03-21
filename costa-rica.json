@@ -1,0 +1,41 @@
+{
+  "San Jose": {
+    "description": "San José, the capital of Costa Rica, is located in the Central Valley. The city is a cultural hub with museums like the Pre-Columbian Gold Museum, the Jade Museum, and the National Museum. The National Theater is a beautiful historic building. Central Market offers local crafts and food. San José serves as a base for day trips to volcanoes, cloud forests, and coffee plantations. The dry season from December to April is best for visiting.",
+    "description_de": "San José, die Hauptstadt Costa Ricas, liegt im Zentraltal. Die Stadt ist ein kulturelles Zentrum mit Museen wie dem präkolumbianischen Goldmuseum, dem Jadmuseum und dem Nationalmuseum. Das Nationaltheater ist ein wunderschönes historisches Gebäude. Der Zentralmarkt bietet lokales Kunsthandwerk und Essen. San José dient als Ausgangspunkt für Tagesausflüge zu Vulkanen, Nebelwäldern und Kaffeeplantagen. Die Trockenzeit von Dezember bis April ist am besten für einen Besuch geeignet.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400"
+      ]
+    }
+  },
+  "La Fortuna": {
+    "description": "La Fortuna is a small town in northern Costa Rica, famous for the Arenal Volcano, one of the world's most active until 2010. The area offers hot springs, waterfalls like La Fortuna Waterfall, and hanging bridges through the rainforest. Activities include hiking, zip-lining, wildlife watching, and white-water rafting. The dry season (December-April) offers the best weather for outdoor adventures.",
+    "description_de": "La Fortuna ist eine kleine Stadt im Norden Costa Ricas, berühmt für den Vulkan Arenal, der bis 2010 einer der aktivsten der Welt war. Die Gegend bietet heiße Quellen, Wasserfälle wie den La Fortuna Wasserfall und Hängebrücken durch den Regenwald. Zu den Aktivitäten gehören Wandern, Seilrutschen, Tierbeobachtungen und Wildwasser-Rafting. Die Trockenzeit (Dezember-April) bietet das beste Wetter für Outdoor-Abenteuer.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400"
+      ]
+    }
+  },
+  "Tamarindo": {
+    "description": "Tamarindo is a beach town on the Pacific coast of Costa Rica, known for its excellent surfing conditions, beautiful beaches, and vibrant nightlife. Las Baulas National Marine Park protects nesting grounds for leatherback sea turtles. Activities include sport fishing, sailing, and kayaking through estuaries to see wildlife. The dry season (December-April) is the most popular time to visit.",
+    "description_de": "Tamarindo ist eine Strandstadt an der Pazifikküste Costa Ricas, bekannt für ihre hervorragenden Surfbedingungen, schönen Strände und ihr lebhaftes Nachtleben. Der Nationalpark Las Baulas schützt Nistplätze für Lederschildkröten. Zu den Aktivitäten gehören Sportfischen, Segeln und Kajakfahren durch Flussmündungen, um Wildtiere zu beobachten. Die Trockenzeit (Dezember-April) ist die beliebteste Reisezeit.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400"
+      ]
+    }
+  }
+}

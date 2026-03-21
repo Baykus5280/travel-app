@@ -1,0 +1,20 @@
+[
+  {
+    "id": "france",
+    "name": "France",
+    "thumb": "https://picsum.photos/seed/france/900/600",
+    "cities": ["paris","strasbourg","bordeaux"]
+  },
+  {
+    "id": "italy",
+    "name": "Italy",
+    "thumb": "https://picsum.photos/seed/italy/900/600",
+    "cities": ["rome"]
+  },
+  {
+    "id": "turkey",
+    "name": "Turkey",
+    "thumb": "https://picsum.photos/seed/turkey/900/600",
+    "cities": ["istanbul"]
+  }
+]

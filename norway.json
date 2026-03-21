@@ -1,0 +1,41 @@
+{
+  "Oslo": {
+    "description": "Oslo, the capital of Norway, sits on the country's southern coast at the head of the Oslofjord. The city is known for its green spaces, museums, and maritime history. The Viking Ship Museum houses remarkably preserved 9th-century ships. The Munch Museum displays 'The Scream'. The Holmenkollen Ski Jump offers panoramic views, and the Vigeland Sculpture Park features over 200 sculptures. Summer offers long days; winter provides skiing.",
+    "description_de": "Oslo, die Hauptstadt Norwegens, liegt an der Südküste des Landes am Kopf des Oslofjords. Die Stadt ist bekannt für ihre Grünflächen, Museen und ihre maritime Geschichte. Das Wikingerschiffsmuseum beherbergt bemerkenswert gut erhaltene Schiffe aus dem 9. Jahrhundert. Das Munch-Museum zeigt 'Der Schrei'. Die Holmenkollen-Skisprungschanze bietet einen Panoramablick, und der Vigeland-Skulpturenpark zeigt über 200 Skulpturen. Der Sommer bietet lange Tage; der Winter bietet Skifahren.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400"
+      ]
+    }
+  },
+  "Bergen": {
+    "description": "Bergen is a city on Norway's southwestern coast, surrounded by mountains and fjords. The colorful wooden houses of Bryggen Wharf, a UNESCO World Heritage site, date back to the Hanseatic era. Take the Fløibanen funicular up Mount Fløyen for spectacular views. Bergen is a gateway to the fjords and offers excellent seafood. The city experiences frequent rainfall, so come prepared. Summer is the best time for fjord cruises.",
+    "description_de": "Bergen ist eine Stadt an der Südwestküste Norwegens, umgeben von Bergen und Fjorden. Die farbenfrohen Holzhäuser der Bryggen-Werft, ein UNESCO-Weltkulturerbe, stammen aus der Hansezeit. Nehmen Sie die Fløibanen-Standseilbahn auf den Berg Fløyen für einen spektakulären Ausblick. Bergen ist ein Tor zu den Fjorden und bietet ausgezeichnete Meeresfrüchte. Die Stadt hat häufige Niederschläge, also kommen Sie vorbereitet. Der Sommer ist die beste Zeit für Fjordkreuzfahrten.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400",
+        "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400"
+      ]
+    }
+  },
+  "Tromso": {
+    "description": "Tromsø is a city in northern Norway, located well north of the Arctic Circle. It's one of the best places to see the Northern Lights (September to April). The Arctic Cathedral, Polaria aquarium, and the Tromsø Museum are top attractions. The midnight sun occurs from mid-May to mid-July. Winter activities include dog sledding, reindeer sleigh rides, and snowshoeing. Warm clothing is essential in winter.",
+    "description_de": "Tromsø ist eine Stadt in Nordnorwegen, weit nördlich des Polarkreises gelegen. Es ist einer der besten Orte, um die Nordlichter zu sehen (September bis April). Die Arktische Kathedrale, das Polaria-Aquarium und das Tromsø-Museum sind die wichtigsten Attraktionen. Die Mitternachtssonne tritt von Mitte Mai bis Mitte Juli auf. Zu den Winteraktivitäten gehören Hundeschlittenfahrten, Rentierschlittenfahrten und Schneeschuhwandern. Warme Kleidung ist im Winter unerlässlich.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400",
+        "https://images.unsplash.com/photo-1516483426457-c5b6d4b1b7b1?w=400",
+        "https://images.unsplash.com/photo-1520769669658-f07657f5a307?w=400"
+      ]
+    }
+  }
+}

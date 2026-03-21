@@ -1,0 +1,41 @@
+{
+  "Hanoi": {
+    "description": "Hanoi, the capital of Vietnam, is known for its centuries-old architecture and rich culture with Southeast Asian, Chinese, and French influences. The Old Quarter's narrow streets are filled with shops and street food stalls. Visit Hoan Kiem Lake, the Temple of Literature, the Ho Chi Minh Mausoleum, and the Hanoi Opera House. Try iconic dishes like pho, bun cha, and egg coffee. Spring (March-April) and autumn (October-November) offer the most pleasant weather.",
+    "description_de": "Hanoi, die Hauptstadt Vietnams, ist bekannt für ihre jahrhundertealte Architektur und ihre reiche Kultur mit südostasiatischen, chinesischen und französischen Einflüssen. Die engen Gassen des Alten Viertels sind voller Geschäfte und Straßenimbisse. Besuchen Sie den Hoan-Kiem-See, die Literaturtempel, das Ho-Chi-Minh-Mausoleum und die Oper von Hanoi. Probieren Sie ikonische Gerichte wie Pho, Bun Cha und Eierkaffee. Der Frühling (März-April) und der Herbst (Oktober-November) bieten das angenehmste Wetter.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=400",
+        "https://images.unsplash.com/photo-1557754897-ca7c4e1c20d3?w=400",
+        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400",
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=400"
+      ]
+    }
+  },
+  "Ho Chi Minh City": {
+    "description": "Ho Chi Minh City, still commonly called Saigon, is Vietnam's largest city. The city blends ancient traditions with modern skyscrapers. Key sights include the War Remnants Museum, Reunification Palace, Notre-Dame Cathedral, and the Central Post Office. Explore the bustling Ben Thanh Market and try street food in District 1. The Cu Chi Tunnels offer insights into the Vietnam War. The dry season from December to April is best.",
+    "description_de": "Ho-Chi-Minh-Stadt, immer noch allgemein Saigon genannt, ist die größte Stadt Vietnams. Die Stadt verbindet alte Traditionen mit modernen Wolkenkratzern. Zu den wichtigsten Sehenswürdigkeiten gehören das Museum für Kriegsopfer, der Wiedervereinigungspalast, die Kathedrale Notre-Dame und die Hauptpost. Erkunden Sie den geschäftigen Ben-Thanh-Markt und probieren Sie Street Food im Bezirk 1. Die Cu-Chi-Tunnel geben Einblicke in den Vietnamkrieg. Die Trockenzeit von Dezember bis April ist am besten.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1528127269322-539801943592?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400",
+        "https://images.unsplash.com/photo-1557754897-ca7c4e1c20d3?w=400",
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=400",
+        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400"
+      ]
+    }
+  },
+  "Hoi An": {
+    "description": "Hoi An is a city on Vietnam's central coast known for its well-preserved Ancient Town, a UNESCO World Heritage site. The Japanese Covered Bridge, assembly halls, and old merchant houses line the pedestrian-friendly streets. Hoi An is famous for tailor-made clothing, lantern festivals, and cooking classes. An Bang Beach offers relaxation. The best time to visit is from February to May when rainfall is minimal.",
+    "description_de": "Hoi An ist eine Stadt an der zentralen Küste Vietnams, bekannt für ihre gut erhaltene Altstadt, eine UNESCO-Weltkulturerbestätte. Die japanische überdachte Brücke, Versammlungshallen und alte Kaufmannshäuser säumen die fußgängerfreundlichen Straßen. Hoi An ist berühmt für maßgeschneiderte Kleidung, Laternenfeste und Kochkurse. Der Strand An Bang bietet Entspannung. Die beste Reisezeit ist von Februar bis Mai, wenn die Niederschläge minimal sind.",
+    "images": {
+      "large": "https://images.unsplash.com/photo-1557754897-ca7c4e1c20d3?w=800",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400",
+        "https://images.unsplash.com/photo-1528127269322-539801943592?w=400",
+        "https://images.unsplash.com/photo-1557754897-ca7c4e1c20d3?w=400",
+        "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400"
+      ]
+    }
+  }
+}

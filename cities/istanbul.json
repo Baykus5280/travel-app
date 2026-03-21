@@ -1,0 +1,24 @@
+{
+  "id": "istanbul",
+  "name": "Istanbul",
+  "country": "Turkey",
+  "short_description": "Two continents, endless vibes.",
+  "summary": "Istanbul bridges Europe and Asia. Historic bazaars, mosques and a rich street culture make it unforgettable.",
+  "photos": [
+    "https://picsum.photos/seed/ist1/1200/800",
+    "https://picsum.photos/seed/ist2/1200/800",
+    "https://picsum.photos/seed/ist3/1200/800"
+  ],
+  "best_time": "April - June",
+  "top_attractions": [
+    { "title": "Hagia Sophia", "short": "Iconic Byzantine architecture." },
+    { "title": "Grand Bazaar", "short": "Huge covered market with thousands of shops." },
+    { "title": "Bosphorus", "short": "Scenic strait between two continents." }
+  ],
+  "coordinates": [41.0082, 28.9784],
+  "time_zone": "GMT+3",
+  "population": "15M",
+  "tags": ["historic", "food", "city"],
+  "approx_cost": "€40/day",
+  "website": "https://en.wikipedia.org/wiki/Istanbul"
+}
